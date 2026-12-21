@@ -4,7 +4,7 @@ import { isIP } from 'node:net'
 import { dirname, join } from 'pathe'
 import { findPackageOverride } from './package-overrides'
 import { fetchUrlBytes, fetchUrlJson, parseGitHubRepo } from './remote-fetch'
-import { emptyDir, ensureDir, isValidSkillName, mapWithConcurrency, normalizeContribution, sanitizeSegment } from './internal'
+import { emptyDir, ensureDir, isValidSkillName, mapWithConcurrency, normalizeContribution, normalizeHttpUrl, sanitizeSegment } from './internal'
 import {
   DEFAULT_WELL_KNOWN_MAX_BYTES,
   DEFAULT_WELL_KNOWN_MAX_FILE_BYTES,
@@ -81,23 +81,6 @@ function makeSkip(packageName: string, skillName: string, reason: string): Skill
     skillName,
     reason,
     sourceKind: 'wellKnown',
-  }
-}
-
-function normalizeHttpUrl(url: string | undefined): string | undefined {
-  const trimmed = url?.trim()
-  if (!trimmed) {
-    return undefined
-  }
-
-  try {
-    const parsed = new URL(trimmed)
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
-      ? parsed.toString()
-      : undefined
-  }
-  catch {
-    return undefined
   }
 }
 

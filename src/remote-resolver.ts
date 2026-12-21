@@ -6,7 +6,7 @@ import { fetchGitHubDefaultBranch, fetchGitHubFileText, listGitHubDirectory, par
 import { resolveViaWellKnown, type WellKnownResolutionLimits } from './well-known-resolver'
 import { createMetadataRouterSkillFiles, resolveMetadataRouterSkillName } from '../shared/skill-render'
 import type { ResolvedContribution, SkillManifestSkipped, SkillSourceKind, ValidationIssue } from './types'
-import { createValidationIssue, ensureDir, normalizeContribution, parseAgentSkillDeclarations, pathExists, sanitizeSegment } from './internal'
+import { createValidationIssue, ensureDir, normalizeContribution, normalizeHttpUrl, parseAgentSkillDeclarations, pathExists, sanitizeSegment } from './internal'
 
 export interface InstalledPackageInfo {
   packageName: string
@@ -77,23 +77,6 @@ export function slugCandidates(packageName: string): string[] {
 
 function dedupe(values: string[]): string[] {
   return [...new Set(values.filter(Boolean))]
-}
-
-function normalizeHttpUrl(url: string | undefined): string | undefined {
-  const trimmed = url?.trim()
-  if (!trimmed) {
-    return undefined
-  }
-
-  try {
-    const parsed = new URL(trimmed)
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
-      ? parsed.toString()
-      : undefined
-  }
-  catch {
-    return undefined
-  }
 }
 
 function resolveDocsUrl(packageInfo: InstalledPackageInfo): string | undefined {
