@@ -301,6 +301,23 @@ function readRepositoryUrl(repository: string | { url?: string } | undefined): s
   return undefined
 }
 
+export function normalizeHttpUrl(url: string | undefined): string | undefined {
+  const trimmed = url?.trim()
+  if (!trimmed) {
+    return undefined
+  }
+
+  try {
+    const parsed = new URL(trimmed)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+      ? parsed.toString()
+      : undefined
+  }
+  catch {
+    return undefined
+  }
+}
+
 function readUrlValues(value: unknown): string[] {
   if (Array.isArray(value)) {
     return value.flatMap(readUrlValues)
