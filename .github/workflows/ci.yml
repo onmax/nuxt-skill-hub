@@ -1,11 +1,7 @@
 name: ci
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  # release.yml reuses these checks before it tags a release
+  # pkg.yml runs these checks on pushes and pull requests. Release verification calls them separately.
   workflow_call:
     inputs:
       ref:
